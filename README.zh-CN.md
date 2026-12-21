@@ -5,7 +5,7 @@
 ![Astra Bridge 2.2.0 · Windows x64 · 连接 Codex 与 DeepSeek Harness](docs/astra-bridge.png)
 
 <p align="center">
-  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.2.0-win-x64.exe"><strong>下载 Windows x64 版 · 2.2.0</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.2.0-Source%20Code.zip">下载源码 ZIP</a>　·　<a href="AstraBridge-Settings.json">默认设置</a>
+  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.2.0-win-x64.exe"><strong>下载 Windows x64 版 · 2.2.0</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.2.0-Source%20Code.zip">下载源码 ZIP</a>　·　<a href="AstraBridge-Settings.json">默认设置</a>　·　<a href="#停用与开机启动">停用与开机启动</a>
 </p>
 
 **Astra Bridge 是在 Windows 本机运行的 Codex 协作插件。** 在 Astra Bridge 中接入项目，日常工作回到 Codex 中交代。Astra 负责规划和复核，DeepSeek Harness 执行获准委派的部分。一个 EXE 可以管理多个项目，每个项目独立保存设置、队列和执行记录。
@@ -129,6 +129,20 @@ c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.
 </details>
 
 **换对话继续。** 在「任务与历史」选中任务，点击「复制到 Codex」。此操作只将提示复制到剪贴板。在同一项目的新对话中粘贴并发送，核对进度后再决定是否继续。「查看历史」还可导出 Markdown 摘要。
+
+## 停用与开机启动
+
+**停用设置在重启电脑后仍然有效。** Astra Bridge 2.2.0 不会把设置 EXE 注册为 Windows 开机启动项。按默认配置，开机登录时 EXE 不会自行打开，Codex 重新打开已停用的项目时也不会启动该项目的桥接服务。
+
+关闭设置窗口只会退出 EXE，已接入的项目仍可调度任务。要停用插件，请按以下步骤操作。
+
+1. **确认项目和任务。** 在「项目接入」选中要停用的项目根目录。进入「任务与历史」并点击「刷新记录」。如有排队、准备中或执行中的任务，先等待完成，或逐项暂停并确认显示「已暂停」。
+2. **停用当前项目。** 打开[「迁移与恢复」](docs/migration.png)，在「连接与维护」下点击「停用此项目」。核对项目路径和变更清单，确认后检查右上角是否显示「已停用」。
+3. **让配置生效。** 如果 Codex 已打开这个项目，请关闭该项目再重新打开，以加载停用设置。无需重启电脑。
+
+停用会保留任务历史、成果和配置备份，其他项目不受影响。要全部停用，请对每个已接入项目重复上述操作。需要恢复时，选回原项目，点击「预览并启用」并确认，再在 Codex 中重新打开项目。
+
+如果曾手动为 EXE 添加 Windows 启动项或计划任务，请另行停用该条目。
 
 ## 调度、升级与迁移
 

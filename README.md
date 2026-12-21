@@ -5,7 +5,7 @@
 ![Astra Bridge 2.2.0 for Windows x64 — Codex × DeepSeek Harness](docs/astra-bridge.png)
 
 <p align="center">
-  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.2.0-win-x64.exe"><strong>Download Windows x64 · 2.2.0</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.2.0-Source%20Code.zip">Source ZIP</a>　·　<a href="AstraBridge-Settings.json">Default settings</a>
+  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.2.0-win-x64.exe"><strong>Download Windows x64 · 2.2.0</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.2.0-Source%20Code.zip">Source ZIP</a>　·　<a href="AstraBridge-Settings.json">Default settings</a>　·　<a href="#disable-astra-bridge">Disable &amp; startup</a>
 </p>
 
 **Astra Bridge is a local Windows plugin for Codex.** Connect a project once in the desktop app, then work in Codex. Astra plans the work and reviews the results. DeepSeek Harness handles the parts approved for delegation. One EXE manages multiple projects, each with its own queue, settings and records.
@@ -133,6 +133,20 @@ Stop and report any changes to the files or plan.
 </details>
 
 **Switch conversations.** Select the task and click **复制到 Codex**. This copies a handoff message to the clipboard. Paste and send it in a new conversation in the same project. Review progress before continuing. **查看历史** also lets you export a Markdown summary.
+
+## Disable Astra Bridge
+
+**A disabled project stays disabled after a reboot.** Astra Bridge 2.2.0 does not register the settings EXE to start with Windows. By default, the EXE stays closed at sign-in, and reopening a disabled project in Codex does not start its bridge service.
+
+Closing the settings window exits the EXE. Connected projects can still run tasks. To disable the plugin for a project, follow these steps.
+
+1. **Check the project and its tasks.** Select the project root in **项目接入** (Project). Open **任务与历史 → 刷新记录** (Tasks & history → Refresh). Let queued, preparing or running tasks finish, or pause each one and wait for **已暂停** (Paused).
+2. **Disable the project.** Open [**迁移与恢复** (Migration and recovery)](docs/migration.png). Under **连接与维护** (Connection and maintenance), click **停用此项目** (Disable this project). Review the path and proposed changes, confirm, then check for **已停用** (Disabled) in the upper right.
+3. **Reload the configuration.** If the project is open in Codex, close and reopen it to load the new settings. No Windows restart is required.
+
+Task history, output files and configuration backups are preserved. Other projects are unaffected. To disable the plugin everywhere, repeat these steps for each connected project. To reconnect, select the same project, click **预览并启用** (Preview and enable), confirm and reopen the project in Codex.
+
+If you manually added a Windows startup entry or scheduled task for the EXE, disable that entry separately.
 
 ## Settings, upgrades and migration
 

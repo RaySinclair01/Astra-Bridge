@@ -1,0 +1,16 @@
+{
+  "format": "astra-bridge.preferences",
+  "schema": 1,
+  "settings": {
+    "parallel": 2,
+    "timeout_seconds": 300,
+    "long_task_limit_seconds": 900,
+    "max_calls_per_turn": 8,
+    "max_calls_per_project": 80,
+    "max_recorded_tokens_per_project": 500000,
+    "max_corrections": 2,
+    "max_resumes": 2,
+    "max_payload_bytes": 98304,
+    "max_output_tokens_per_call": 8192
+  }
+}

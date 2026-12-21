@@ -2,10 +2,10 @@
   <a href="README.md">English</a>　·　<strong>简体中文</strong>
 </p>
 
-![Astra Bridge 2.2.0 · Windows x64 · 连接 Codex 与 DeepSeek Harness](docs/astra-bridge.png)
+![Astra Bridge · Windows x64 · 连接 Codex 与 DeepSeek Harness](docs/astra-bridge.png)
 
 <p align="center">
-  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.2.0-win-x64.exe"><strong>下载 Windows x64 版 · 2.2.0</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.2.0-Source%20Code.zip">下载源码 ZIP</a>　·　<a href="AstraBridge-Settings.json">默认设置</a>　·　<a href="#停用与开机启动">停用与开机启动</a>
+  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.3.1-win-x64.exe"><strong>下载 Windows x64 版 · 2.3.1</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.3.1-Source%20Code.zip">下载源码 ZIP</a>　·　<a href="AstraBridge-Settings.json">默认设置</a>　·　<a href="#停用与开机启动">停用与开机启动</a>
 </p>
 
 **Astra Bridge 是在 Windows 本机运行的 Codex 协作插件。** 在 Astra Bridge 中接入项目，日常工作回到 Codex 中交代。Astra 负责规划和复核，DeepSeek Harness 执行获准委派的部分。一个 EXE 可以管理多个项目，每个项目独立保存设置、队列和执行记录。
@@ -24,13 +24,13 @@
 在下载目录打开 PowerShell，按实际下载的文件选择命令，再将结果与下方对应的校验值比对。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\AstraBridge-2.2.0-win-x64.exe'
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Astra-DSH-Codex-2.2.0-Source Code.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\AstraBridge-2.3.1-win-x64.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Astra-DSH-Codex-2.3.1-Source Code.zip'
 ```
 
 ```text
-c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.2.0-win-x64.exe
-793cbe4462773928669e9597d972f8d42ad3f96c9fb8f062e5aa67be1a455ed9  Astra-DSH-Codex-2.2.0-Source Code.zip
+85f8d6a62df92488e766c5e3ece4c5eebb28eb9d3af7859418a868bc9cf5db05  AstraBridge-2.3.1-win-x64.exe
+9a5c17a9b7f7c2645e7b56bb4419ce577042112a21bab646b3e34e5bd945b3b1  Astra-DSH-Codex-2.3.1-Source Code.zip
 ```
 
 </details>
@@ -42,6 +42,29 @@ c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.
 例如，EXE 可以放在 `D:\Tools\AstraBridge`。如果工作文件在 `D:\Projects\Inventory`，Astra Bridge 和 Codex 都应选择后一个目录。换项目时单独接入一次即可，无需复制 EXE。
 
 [![项目接入页面，核对工作目录、Codex、DeepSeek Harness 和执行策略](docs/project.png)](docs/project.png)
+
+## 2.3.1 启动与目录修复
+
+本版本未进行商业代码签名，Windows SmartScreen 可能提示发布者未知。运行前请核对下载来源与 SHA-256。推荐将已核验的文件放在个人应用目录，如 `%LOCALAPPDATA%\Programs\Astra Bridge`。
+
+启动时程序会检查默认用户目录和内置组件的写入能力。低完整性目录中的程序即使由具备完全控制权限的账号运行，也可能无法写入用户目录。默认位置不可写时，程序会尝试使用 EXE 旁的私有数据目录，左下角显示「本机便携模式」。原生会话仍需访问用户的 DSH 配置和本机连接器。不要对外分发数据目录。[完整 Windows 使用说明](使用说明.txt)
+
+## 2.3.1 原生桌面会话
+
+原有的 ACP 队列、批处理、暂停恢复和独立复核继续可用。新增的四个工具支持把任务交给指定的 DeepSeek Harness（DSH）桌面对话。连接器使用 DSH 自带的会话接口与本机文件，无需安装 Whale-Talk 插件或开放 HTTP 端口。
+
+1. **升级旧项目。** 先完成在途任务。在「迁移与恢复」中选择「重新绑定本机」，改用新版内置组件，确认后在 Codex 新开对话。源码安装也可以整体更新源码。
+2. **绑定 DSH 会话。** 打开「原生会话 → 安装或更新连接器」。程序先备份桌面配置。通过 DSH 的应用菜单完整退出并重开，然后点击「刷新会话」。可「新建专用会话」或选择可信的已有会话，核对编号与目录后点击「绑定所选会话」。
+3. **在 Codex 明确派发。** 在两个客户端分别登录并选择模型和推理强度。可用虚构任务试一次。“请只把这道算术题投递到绑定的 DSH 原生会话，计算 47 加 28 再减 9。告诉我任务编号并核对回复。” 可以在 DSH 直接监督、补充或停止。
+4. **回收原回合。** 在「任务与历史」中刷新记录。重启后选中未确认的原生任务点「回收状态」。系统核对来源对话、任务号、会话、请求与回合，确认完成后转入待复核。若状态不明，请检查原会话，避免重复投递。Codex 在查询时获取状态，闲置聊天不会自动唤醒。
+
+[![原生会话设置](docs/native.png)](docs/native.png)
+
+左下角「字号」提供 85%、93%、100%、110% 和 120% 五档，默认 93%，按 Windows 用户保存。每行显示本地更新时间与耗时，悬停可查看创建时间。ACP 耗时累计各轮执行时间，原生任务耗时包含排队和回收等待。截图使用虚构任务和示例路径。
+
+**权限和费用。** 原生会话沿用 DSH 现有上下文、模型与工具权限，不受 ACP 文件清单和调用限额约束。只绑定可信项目和会话。连接器在 %LOCALAPPDATA%\AstraBridge\NativeV1 本地处理指令，保存绑定和结果。来源编号仅用于关联。可「解除绑定」或「停用连接器」后重启 DSH，已投递的任务需在 DSH 中停止。
+
+本次验证使用 Windows 11 x64 和 DSH 0.3.0-rc.4，后续客户端升级可能改变接口。[下载便携包](AstraBridge-2.3.1-Windows-Portable.zip) · [校验清单](SHA256.txt) · [保留的 2.2.0 EXE](AstraBridge-2.2.0-win-x64.exe)
 
 ## 在 Codex 中开始工作
 
@@ -93,7 +116,7 @@ c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.
 
 进入「任务与历史」，按任务编号、计划编号或名称查询。双击一行查看各轮结果，或点击「证据目录」核对文件。下图的 `Summarize` 已暂停，`ReviewRows` 待复核。截图中的路径、任务和用量均为示例。
 
-[![库存示例的任务历史，包含一项已暂停、一项待复核和三项已验收的任务](docs/history.png)](docs/history.png)
+[![任务示例含原生回执、最近更新时间与耗时](docs/history.png)](docs/history.png)
 
 <table>
 <thead><tr><th width="168">当前状态</th><th>下一步</th></tr></thead>
@@ -132,7 +155,7 @@ c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.
 
 ## 停用与开机启动
 
-**停用设置在重启电脑后仍然有效。** Astra Bridge 2.2.0 不会把设置 EXE 注册为 Windows 开机启动项。按默认配置，开机登录时 EXE 不会自行打开，Codex 重新打开已停用的项目时也不会启动该项目的桥接服务。
+**停用设置在重启电脑后仍然有效。** Astra Bridge 2.3.1 不会把设置 EXE 注册为 Windows 开机启动项。按默认配置，开机登录时 EXE 不会自行打开，Codex 重新打开已停用的项目时也不会启动该项目的桥接服务。
 
 关闭设置窗口只会退出 EXE，已接入的项目仍可调度任务。要停用插件，请按以下步骤操作。
 
@@ -165,6 +188,6 @@ c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.
 
 **保存记录。** 项目下的 `astra_bridge/runtime/queue.sqlite` 保存任务状态，`astra_bridge/runtime/jobs/` 保存各轮文件和证据。需要备份时，先确认任务已停稳并关闭相关调度进程，再备份完整项目。跨设备恢复原会话可能受路径和客户端版本影响。
 
-**数据与费用。** 仅向 DeepSeek 官方 API 发送公开、虚构或已获明确授权的必要内容。请勿在指令中粘贴密钥或受限资料。面板只统计执行端已返回的用量，预算阈值无法保证最终扣费上限。实际费用以 DeepSeek 开放平台账单为准。
+**ACP 数据与费用。** 仅向 DeepSeek 官方 API 发送公开、虚构或已获明确授权的必要内容。请勿在指令中粘贴密钥或受限资料。面板只统计执行端已返回的用量，预算阈值无法保证最终扣费上限。实际费用以 DeepSeek 开放平台账单为准。
 
 [MIT 许可证](LICENSE)　·　[Python 许可证](Python-LICENSE.txt)

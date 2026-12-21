@@ -2,10 +2,10 @@
   <strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a>
 </p>
 
-![Astra Bridge 2.2.0 for Windows x64 — Codex × DeepSeek Harness](docs/astra-bridge.png)
+![Astra Bridge for Windows x64 · Codex × DeepSeek Harness](docs/astra-bridge.png)
 
 <p align="center">
-  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.2.0-win-x64.exe"><strong>Download Windows x64 · 2.2.0</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.2.0-Source%20Code.zip">Source ZIP</a>　·　<a href="AstraBridge-Settings.json">Default settings</a>　·　<a href="#disable-astra-bridge">Disable &amp; startup</a>
+  <a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/AstraBridge-2.3.1-win-x64.exe"><strong>Download Windows x64 · 2.3.1</strong></a>　·　<a href="https://github.com/RaySinclair01/Astra-Bridge/raw/refs/heads/main/Astra-DSH-Codex-2.3.1-Source%20Code.zip">Source ZIP</a>　·　<a href="AstraBridge-Settings.json">Default settings</a>　·　<a href="#disable-astra-bridge">Disable &amp; startup</a>
 </p>
 
 **Astra Bridge is a local Windows plugin for Codex.** Connect a project once in the desktop app, then work in Codex. Astra plans the work and reviews the results. DeepSeek Harness handles the parts approved for delegation. One EXE manages multiple projects, each with its own queue, settings and records.
@@ -24,13 +24,13 @@ Use Windows 10 or 11 x64 with .NET Framework 4.8. The standalone EXE includes Py
 In the download folder, run these PowerShell commands for the files you downloaded. Compare each result with the corresponding value below.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\AstraBridge-2.2.0-win-x64.exe'
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Astra-DSH-Codex-2.2.0-Source Code.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\AstraBridge-2.3.1-win-x64.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Astra-DSH-Codex-2.3.1-Source Code.zip'
 ```
 
 ```text
-c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.2.0-win-x64.exe
-793cbe4462773928669e9597d972f8d42ad3f96c9fb8f062e5aa67be1a455ed9  Astra-DSH-Codex-2.2.0-Source Code.zip
+85f8d6a62df92488e766c5e3ece4c5eebb28eb9d3af7859418a868bc9cf5db05  AstraBridge-2.3.1-win-x64.exe
+9a5c17a9b7f7c2645e7b56bb4419ce577042112a21bab646b3e34e5bd945b3b1  Astra-DSH-Codex-2.3.1-Source Code.zip
 ```
 
 </details>
@@ -42,6 +42,29 @@ c1e6ab0393c65335cb3fcdf4c29c4789e73c7601dc5ed53291a6c9ee960a4db2  AstraBridge-2.
 For example, keep the EXE in `D:\Tools\AstraBridge`. If your work is in `D:\Projects\Inventory`, select that folder in both applications. Connect each new project once. You can reuse the same EXE.
 
 [![Select a project and check the detected Codex and Harness installations](docs/project.png)](docs/project.png)
+
+## Starting version 2.3.1
+
+The EXE is unsigned. Verify the download and its SHA-256 before use. SmartScreen may display an unknown publisher. Use a trusted local application folder such as `%LOCALAPPDATA%\Programs\Astra Bridge`. Astra checks that its default per-user package and diagnostics directories are writable. A low-integrity launch location can limit access even for an account with full folder permissions.
+
+If the default location denies writes, the app tries a separate private data directory beside the EXE. The **本机便携模式** label indicates this fallback. Native sessions still need access to the Windows user's DSH profile and local connector. Do not distribute the local data folder. [Windows guide in Chinese](使用说明.txt)
+
+## Native desktop sessions in 2.3.1
+
+The original ACP queue and batch runner remain available. The four new tools let Codex send an authorized task to a specific DeepSeek Harness (DSH) desktop conversation. This optional connector uses DSH's own session controller and local files. It needs no Whale-Talk package or HTTP listener.
+
+1. **Upgrade an existing project.** Finish active work. In **迁移与恢复**, choose **重新绑定本机** to use the new embedded engine. Open a new conversation in Codex after applying the changes. Source installations can also update their full source tree.
+2. **Connect DSH.** Open **原生会话 → 安装或更新连接器**. The installer backs up the desktop profile. Quit DSH from its application menu, then reopen it. Click **刷新会话**. Pick a trusted conversation or create a dedicated blank one with **新建专用会话**. Confirm its ID and directory with **绑定所选会话**.
+3. **Delegate explicitly.** Select your model and reasoning settings in each client. Ask Codex to use the bound DSH desktop conversation for the approved task. For example, “Use the bound native session for this synthetic test only. Calculate 47 + 28 − 9. Report the task ID and verify the reply.” You can supervise and stop work in DSH.
+4. **Collect the result.** Use **任务与历史 → 刷新记录**. Select an unresolved native row and choose **回收状态** after a restart. The connector checks the originating conversation, task, session, request and turn. A completed turn awaits independent review. If the status is uncertain, inspect the existing turn. Never resend automatically. Codex collects updates on request and cannot wake an idle chat.
+
+[![Native session settings in the Chinese Windows app](docs/native.png)](docs/native.png)
+
+Use **字号** at bottom left for 85%, 93% (default), 100%, 110% or 120%. The choice persists for this Windows account. Rows show local update time and duration. Hover for creation time. ACP time sums execution rounds. Native elapsed time includes queuing and any delay before the completion receipt. Screenshots use sample tasks and anonymized paths.
+
+**Trust and costs.** Native sessions retain their own context, model, file and tool permissions. ACP limits and usage totals apply only to the original workflow. Only connect trusted projects and sessions. The local connector stores bindings, requests and replies under %LOCALAPPDATA%\AstraBridge\NativeV1. A conversation ID is a correlation field, not a security credential. Use **解除绑定** to disconnect a project or **停用连接器** and restart DSH to disable the desktop extension. Neither action cancels tasks already delivered.
+
+Tested with Windows 11 x64 and DSH 0.3.0-rc.4. The desktop session API may change. [Download the portable bundle](AstraBridge-2.3.1-Windows-Portable.zip) · [Checksums](SHA256.txt) · [Previous 2.2.0 EXE](AstraBridge-2.2.0-win-x64.exe)
 
 ## Try a task in Codex
 
@@ -97,7 +120,7 @@ Each worker receives named inputs and may write only approved outputs. Shell and
 
 In **任务与历史**, search by task ID, plan ID or name. Double-click a row to inspect its attempts, or open **证据目录** to see the files. In this example, `Summarize` is paused and `ReviewRows` awaits review. Paths, tasks and usage figures are illustrative.
 
-[![Task history with a paused inventory summary, a pending review and three accepted tasks](docs/history.png)](docs/history.png)
+[![Sample task history with native receipts, update times and durations](docs/history.png)](docs/history.png)
 
 | Status in the app | Next action |
 | --- | --- |
@@ -136,7 +159,7 @@ Stop and report any changes to the files or plan.
 
 ## Disable Astra Bridge
 
-**A disabled project stays disabled after a reboot.** Astra Bridge 2.2.0 does not register the settings EXE to start with Windows. By default, the EXE stays closed at sign-in, and reopening a disabled project in Codex does not start its bridge service.
+**A disabled project stays disabled after a reboot.** Astra Bridge 2.3.1 does not register the settings EXE to start with Windows. By default, the EXE stays closed at sign-in, and reopening a disabled project in Codex does not start its bridge service.
 
 Closing the settings window exits the EXE. Connected projects can still run tasks. To disable the plugin for a project, follow these steps.
 
@@ -169,6 +192,6 @@ Open **模型与兼容 → 刷新官方目录**. Verify the model, version badge
 
 **Keep your records.** Project state lives in `astra_bridge/runtime/queue.sqlite` and per-attempt files in `astra_bridge/runtime/jobs/`. Before a full backup, confirm that work has stopped and close the project's scheduler. Session recovery across machines depends on paths and client versions.
 
-**Privacy and billing.** Send only public, synthetic or explicitly authorized material to the official DeepSeek API. Keep credentials and restricted data out of prompts. The panel reports usage returned by the worker. Scheduling thresholds cannot guarantee a spending cap. Check the DeepSeek billing dashboard for actual charges.
+**ACP privacy and billing.** Send only public, synthetic or explicitly authorized material to the official DeepSeek API. Keep credentials and restricted data out of prompts. The panel reports usage returned by the worker. Scheduling thresholds cannot guarantee a spending cap. Check the DeepSeek billing dashboard for actual charges.
 
 [MIT License](LICENSE)　·　[Python license](Python-LICENSE.txt)
